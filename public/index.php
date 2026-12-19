@@ -22,11 +22,13 @@ if (PHP_SAPI === 'cli-server') {
 }
 
 // ---------------------------------------------------------
-// 2. Sementara: tampilkan permintaan yang masuk
-//    (akan diganti router di langkah 6.3)
+// 2. Muat bagian-bagian dasar aplikasi
 // ---------------------------------------------------------
-$metode = $_SERVER['REQUEST_METHOD'];
-$alamat = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../core/router.php';
 
-echo '<h1>Smart Financial</h1>';
-echo '<p>Permintaan masuk: ' . htmlspecialchars($metode . ' ' . $alamat) . '</p>';
+// ---------------------------------------------------------
+// 3. Jalankan router
+// ---------------------------------------------------------
+$routes = require __DIR__ . '/../routes.php';
+jalankanRoute($routes);
