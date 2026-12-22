@@ -40,3 +40,41 @@ function authProsesRegister()
 
     arahkanke('/login');
 }
+
+
+// funsi ini untuk menampilakan halaman login
+function authTampilLogin()
+{
+    if (!userSudahTerdaftar()) {
+        arahkanKe('/register');
+    }
+
+    if (isset($_SESSION['user_id'])) {
+        arahkanKe('/beranda');
+    }
+
+    $pesanError = '';
+    $username = '';
+    require __DIR__ . '/../views/auth/login.php';
+}
+
+// POST /login  🖥️ SSR
+function authProsesLogin()
+{
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    $hasil = userLogin($username, $password);
+
+    if (!$hasil['status']) {
+        $pesanError = $hasil['pesan'];
+        require __DIR__ . '/../views/auth/login.php';
+        return;
+    }
+
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = $hasil['data']['id'];
+    $_SESSION['pesan_sukses'] = $hasil['pesan'];
+
+    arahkanKe('/beranda');
+}

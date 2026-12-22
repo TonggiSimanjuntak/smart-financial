@@ -58,3 +58,41 @@ function userDaftar($username, $password)
 
     return '';
 }
+
+function userCariBerdasarkanUsername($username)
+{
+    $pdo = koneksiDatabase();   // baris ini yang perlu dicek
+    $perintah = $pdo->prepare(
+        'SELECT id, username, password FROM user WHERE username = :username'
+    );
+    $perintah->execute(['username' => $username]);
+
+    return $perintah->fetch();
+}
+
+function userLogin($username, $password)
+{
+    $user = userCariBerdasarkanUsername($username);
+
+    if (!$user) {
+        return [
+            'status' => false,
+            'pesan' => 'Username tidak ditemukan!',
+            'data' => null
+        ];
+    }
+
+    if (!password_verify($password, $user['password'])) {
+        return [
+            'status' => false,
+            'pesan' => 'Password yang Anda masukkan salah!',
+            'data' => null
+        ];
+    }
+
+    return [
+        'status' => true,
+        'pesan' => 'Login berhasil! Selamat datang, ' . $username,
+        'data' => $user
+    ];
+}
