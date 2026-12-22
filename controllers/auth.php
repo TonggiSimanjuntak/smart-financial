@@ -10,8 +10,7 @@ require_once __DIR__ . '/../models/user.php';
 function authTampilRegister()
 {
     if (userSudahTerdaftar()) {
-        header('Location: /login');
-        exit;
+        arahkanke('/login');
     }
 
     $pesanError = '';
@@ -23,8 +22,7 @@ function authTampilRegister()
 function authProsesRegister()
 {
     if (userSudahTerdaftar()) {
-        header('Location: /login');
-        exit;
+        arahkanke('/login');
     }
 
     // 1. Terima data dari form
@@ -40,6 +38,5 @@ function authProsesRegister()
         return;
     }
 
-    header('Location: /login');
-    exit;
+    arahkanke('/login');
 }
