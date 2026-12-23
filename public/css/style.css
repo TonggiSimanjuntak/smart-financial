@@ -3,3 +3,21 @@ body {
 }
 
 .pesan-error { color: #b00020; }
+
+.halaman-awal { text-align: center; margin-top: 80px; }
+.tombol {
+    display: inline-block;
+    padding: 10px 24px;
+    background: #1a56db;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.dengan-sidebar { display: flex; margin: 0; min-height: 100vh; }
+.sidebar { width: 200px; padding: 20px; background: #1f2937; }
+.sidebar h2, .sidebar a { color: #fff; }
+.sidebar a { display: block; padding: 8px 0; text-decoration: none; }
+main { flex: 1; padding: 24px; }
+.ringkasan { display: flex; gap: 16px; flex-wrap: wrap; }
+.kartu { border: 1px solid #ddd; border-radius: 8px; padding: 16px; min-width: 150px; }

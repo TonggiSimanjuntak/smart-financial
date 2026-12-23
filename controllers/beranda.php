@@ -4,6 +4,12 @@
 
 function berandaIndex()
 {
-    echo '<h1>Beranda</h1>';
-    echo '<p>Router berhasil memanggil berandaIndex()!</p>';
+    if (!isset($_SESSION['user_id'])) {
+        arahkanKe('/login');
+    }
+
+    $pesanSukses = $_SESSION['pesan_sukses'] ?? '';
+    unset($_SESSION['pesan_sukses']);
+
+    require __DIR__ . '/../views/beranda/index.php';
 }
