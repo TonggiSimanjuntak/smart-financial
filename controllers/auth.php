@@ -4,6 +4,17 @@
 // Mengurus register, login, dan logout.
 // =========================================================
 
+// GET /  🖥️ SSR
+function authHalamanAwal()
+{
+    if (isset($_SESSION['user_id'])) {
+        arahkanKe('/beranda');
+    }
+
+    $sudahTerdaftar = userSudahTerdaftar();
+    require __DIR__ . '/../views/auth/intro.php';
+}
+
 require_once __DIR__ . '/../models/user.php';
 
 // GET /register  🖥️ SSR

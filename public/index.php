@@ -28,8 +28,16 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../core/router.php';
 require_once __DIR__ . '/../core/helpers.php';
 
+
+
 // ---------------------------------------------------------
 // 3. Jalankan router
 // ---------------------------------------------------------
 $routes = require __DIR__ . '/../routes.php';
 jalankanRoute($routes);
+
+// 4. Mulai session
+session_start([
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+]);
