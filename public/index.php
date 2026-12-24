@@ -28,16 +28,15 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../core/router.php';
 require_once __DIR__ . '/../core/helpers.php';
 
-
-
-// ---------------------------------------------------------
-// 3. Jalankan router
-// ---------------------------------------------------------
-$routes = require __DIR__ . '/../routes.php';
-jalankanRoute($routes);
-
-// 4. Mulai session
+// 3. mulai  dari sesi dulu karna agar nanti sesi nya tercatat dan bsia digunakan agar bisa masuk ke halaman beranda
 session_start([
     'cookie_httponly' => true,
     'cookie_samesite' => 'Lax',
 ]);
+
+// ---------------------------------------------------------
+// 4. Jalankan router
+// ---------------------------------------------------------
+$routes = require __DIR__ . '/../routes.php';
+jalankanRoute($routes);
+
