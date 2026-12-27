@@ -2,6 +2,7 @@
 // GET /transaksi  🖥️ SSR
 // GET /transaksi  🖥️ SSR
 
+require_once __DIR__ . '/riwayat.php';
 require_once __DIR__ . '/../models/transaksi.php';
 
 function transaksiIndex()
