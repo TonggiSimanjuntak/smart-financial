@@ -5,6 +5,8 @@
 // Koneksi diambil lewat koneksiDatabase() di config/database.php
 // =========================================================
 
+require_once __DIR__ . '/riwayat.php';
+
 // ================= AKSES DATABASE =================
 
 function transaksiDbAmbilPerBulan($userId, $bulan, $tahun)
@@ -40,6 +42,7 @@ function transaksiDbTambah($userId, $data)
          VALUES (:user_id, :tanggal, :keterangan, :jenis, :nominal)'
     );
     $stmt->execute(['user_id' => $userId] + $data);
+    return (int) koneksiDatabase()->lastInsertId();
 }
 
 function transaksiDbUbah($id, $userId, $data)
@@ -141,13 +144,17 @@ function transaksiDaftar($userId, $bulan, $tahun)
 function transaksiBuat($userId, $data)
 {
     $pesan = transaksiValidasi($data);
-
     if ($pesan !== '') {
         return ['status' => false, 'pesan' => $pesan];
     }
 
-    transaksiDbTambah($userId, $data);
+    $pdo = koneksiDatabase();
+    $pdo->beginTransaction();
 
+    $id = transaksiDbTambah($userId, $data);
+    riwayatDbTambah($id, $data['keterangan'], 'tambah');
+
+    $pdo->commit();
     return ['status' => true, 'pesan' => 'Transaksi berhasil disimpan.'];
 }
 
@@ -168,18 +175,33 @@ function transaksiCari($id, $userId)
 
 function transaksiEdit($id, $userId, $data)
 {
-    if (!transaksiCari($id, $userId)) {
+    $lama = transaksiCari($id, $userId);
+    if (!$lama) {
         return ['status' => false, 'pesan' => 'Transaksi tidak ditemukan.'];
     }
 
     $pesan = transaksiValidasi($data);
-
     if ($pesan !== '') {
         return ['status' => false, 'pesan' => $pesan];
     }
 
+    $pdo = koneksiDatabase();
+    $pdo->beginTransaction();
+
     transaksiDbUbah($id, $userId, $data);
 
+    foreach (['tanggal', 'keterangan', 'jenis', 'nominal'] as $kolom) {
+        $nilaiBaru = $data[$kolom];
+        if ($kolom === 'nominal') {
+            $nilaiBaru = number_format((float) $nilaiBaru, 2, '.', '');  // samakan dengan "50000.00"
+        }
+
+        if ($lama[$kolom] !== $nilaiBaru) {
+            riwayatDbTambah($id, $lama['keterangan'], 'ubah', $kolom, $lama[$kolom], $nilaiBaru);
+        }
+    }
+
+    $pdo->commit();
     return ['status' => true, 'pesan' => 'Transaksi berhasil diubah.'];
 }
 
@@ -188,11 +210,17 @@ function transaksiEdit($id, $userId, $data)
 
 function transaksiBuang($id, $userId)
 {
-    if (!transaksiCari($id, $userId)) {
+    $lama = transaksiCari($id, $userId);
+    if (!$lama) {
         return ['status' => false, 'pesan' => 'Transaksi tidak ditemukan.'];
     }
 
-    transaksiDbHapus($id, $userId);
+    $pdo = koneksiDatabase();
+    $pdo->beginTransaction();
 
+    riwayatDbTambah($id, $lama['keterangan'], 'hapus');   // catat dulu
+    transaksiDbHapus($id, $userId);                       // baru hapus
+
+    $pdo->commit();
     return ['status' => true, 'pesan' => 'Transaksi berhasil dihapus.'];
 }
