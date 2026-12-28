@@ -10,6 +10,7 @@
     <h1>Daftar Akun</h1>
 
     <form method="POST" action="/register">
+        <?= inputCsrf() ?>
         <label for="username">Username</label>
         <input type="text" id="username" name="username" required>
 

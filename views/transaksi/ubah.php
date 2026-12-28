@@ -44,7 +44,7 @@
         <?php endif; ?>
 
         <form method="POST" action="/transaksi/ubah">
-
+            <?= inputCsrf() ?>
             <input type="hidden" name="id" value="<?= (int) $id ?>">
 
             <div class="form-group">
