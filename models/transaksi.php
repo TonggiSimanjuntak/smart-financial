@@ -224,3 +224,19 @@ function transaksiBuang($id, $userId)
     $pdo->commit();
     return ['status' => true, 'pesan' => 'Transaksi berhasil dihapus.'];
 }
+
+// ================= FITUR: GET /api/beranda =================
+
+// controller beranda minta data dari model ini
+
+// Hanya ringkasan, daftar transaksi tidak ikut dikirim
+function transaksiRingkasanPerBulan($userId, $bulan, $tahun)
+{
+    $hasil = transaksiDaftar($userId, $bulan, $tahun);
+
+    return [
+        'bulan'     => $hasil['bulan'],
+        'tahun'     => $hasil['tahun'],
+        'ringkasan' => $hasil['ringkasan'],
+    ];
+}
