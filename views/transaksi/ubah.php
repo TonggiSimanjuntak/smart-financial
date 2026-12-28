@@ -1,4 +1,3 @@
-
 <?php
 /**
  * @var int $id
@@ -8,111 +7,60 @@
  * @var string $nominal
  * @var string $pesanError
  */
+
+$judul = 'Ubah Transaksi';
+$kelasBody = 'halaman-form';
+require __DIR__ . '/../layout/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ubah Transaksi - Smart Financial</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body class="dengan-sidebar">
+<header class="page-header">
+    <div>
+        <h1>Ubah Transaksi</h1>
+        <p>Perbarui informasi transaksi.</p>
+    </div>
+    <a href="/transaksi" class="btn btn-secondary">Kembali</a>
+</header>
 
-<?php require __DIR__ . '/../layout/sidebar.php'; ?>
+<section class="content-card form-card">
+    <?php if ($pesanError !== ''): ?>
+        <p class="pesan-error" role="alert"><?= htmlspecialchars($pesanError, ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
 
-<main class="container">
+    <form method="POST" action="/transaksi/ubah">
+        <?= inputCsrf() ?>
+        <input type="hidden" name="id" value="<?= (int) $id ?>">
 
-    <header class="page-header">
-        <div>
-            <h1>Ubah Transaksi</h1>
-            <p>Perbarui informasi transaksi.</p>
+        <div class="form-group">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal" name="tanggal"
+                   value="<?= htmlspecialchars($tanggal, ENT_QUOTES, 'UTF-8') ?>" required>
         </div>
 
-        <a href="/transaksi" class="btn btn-secondary">
-            Kembali
-        </a>
-    </header>
+        <div class="form-group">
+            <label for="keterangan">Keterangan</label>
+            <input type="text" id="keterangan" name="keterangan" maxlength="100"
+                   value="<?= htmlspecialchars($keterangan, ENT_QUOTES, 'UTF-8') ?>" required>
+        </div>
 
-    <section class="content-card form-card">
+        <div class="form-group">
+            <label for="jenis">Jenis Transaksi</label>
+            <select id="jenis" name="jenis" required>
+                <option value="pemasukan" <?= $jenis === 'pemasukan' ? 'selected' : '' ?>>Pemasukan</option>
+                <option value="pengeluaran" <?= $jenis === 'pengeluaran' ? 'selected' : '' ?>>Pengeluaran</option>
+            </select>
+        </div>
 
-        <?php if ($pesanError !== ''): ?>
-            <p class="pesan-error" role="alert">
-                <?= htmlspecialchars($pesanError, ENT_QUOTES, 'UTF-8') ?>
-            </p>
-        <?php endif; ?>
+        <div class="form-group">
+            <label for="nominal">Nominal (Rp)</label>
+            <input type="number" id="nominal" name="nominal" min="0.01" step="0.01"
+                   value="<?= htmlspecialchars($nominal, ENT_QUOTES, 'UTF-8') ?>" required>
+        </div>
 
-        <form method="POST" action="/transaksi/ubah">
-            <?= inputCsrf() ?>
-            <input type="hidden" name="id" value="<?= (int) $id ?>">
+        <div class="form-actions">
+            <a href="/transaksi" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+    </form>
+</section>
 
-            <div class="form-group">
-                <label for="tanggal">Tanggal</label>
-                <input
-                    type="date"
-                    id="tanggal"
-                    name="tanggal"
-                    value="<?= htmlspecialchars($tanggal, ENT_QUOTES, 'UTF-8') ?>"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="keterangan">Keterangan</label>
-                <input
-                    type="text"
-                    id="keterangan"
-                    name="keterangan"
-                    maxlength="100"
-                    value="<?= htmlspecialchars($keterangan, ENT_QUOTES, 'UTF-8') ?>"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="jenis">Jenis Transaksi</label>
-                <select id="jenis" name="jenis" required>
-                    <option value="pemasukan"
-                        <?= $jenis === 'pemasukan' ? 'selected' : '' ?>>
-                        Pemasukan
-                    </option>
-
-                    <option value="pengeluaran"
-                        <?= $jenis === 'pengeluaran' ? 'selected' : '' ?>>
-                        Pengeluaran
-                    </option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="nominal">Nominal (Rp)</label>
-                <input
-                    type="number"
-                    id="nominal"
-                    name="nominal"
-                    min="0.01"
-                    step="0.01"
-                    value="<?= htmlspecialchars($nominal, ENT_QUOTES, 'UTF-8') ?>"
-                    required
-                >
-            </div>
-
-            <div class="form-actions">
-                <a href="/transaksi" class="btn btn-secondary">
-                    Batal
-                </a>
-
-                <button type="submit" class="btn btn-primary">
-                    Simpan Perubahan
-                </button>
-            </div>
-
-        </form>
-
-    </section>
-
-</main>
-
-</body>
-</html>
+<?php require __DIR__ . '/../layout/footer.php'; ?>
