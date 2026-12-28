@@ -3,4 +3,7 @@
     <a href="/beranda">Beranda</a>
     <a href="/transaksi">Transaksi</a>
     <a href="/riwayat">History</a>
+    <form method="POST" action="/logout" onsubmit="return confirm('Yakin ingin logout?')">
+        <button type="submit" class="tombol-logout">Logout</button>
+    </form>
 </nav>
