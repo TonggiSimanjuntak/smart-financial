@@ -131,6 +131,64 @@ body.halaman-awal {
     color: #b00020;
 }
 
+
+/* ===== Beranda ===== */
+.halaman-beranda { background: #f4f6fa; color: #1f2937; }
+.beranda-atas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+.beranda-atas h1 { margin: 0; }
+.beranda-atas p { margin: 4px 0 0; color: #6b7280; }
+.beranda-atas input {
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+}
+.pesan-sukses {
+    padding: 12px;
+    border-radius: 8px;
+    background: #dcfce7;
+    color: #166534;
+}
+.halaman-beranda .ringkasan { margin-top: 24px; }
+.halaman-beranda .kartu {
+    flex: 1 1 200px;
+    padding: 20px;
+    background: #fff;
+    border: 0;
+    border-top: 4px solid #2563eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    color: #6b7280;
+}
+.halaman-beranda .kartu strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 26px;
+    color: #1f2937;
+}
+.halaman-beranda .kartu-masuk { border-top-color: #16a34a; }
+.halaman-beranda .kartu-keluar { border-top-color: #dc2626; }
+.kotak-grafik {
+    max-width: 720px;
+    margin-top: 24px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.kotak-grafik h2 { margin-top: 0; font-size: 18px; }
+
+
+
+
+
+
 body {
     font-family: Arial, sans-serif;
     background: #f5f6fa;
