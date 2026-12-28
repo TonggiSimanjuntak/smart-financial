@@ -184,6 +184,18 @@ body.halaman-awal {
 }
 .kotak-grafik h2 { margin-top: 0; font-size: 18px; }
 
+/* ===== Layout ===== */
+.sidebar a { padding: 10px 12px; border-radius: 8px; }
+.sidebar a:hover { background: #374151; }
+.sidebar a.aktif { background: #2563eb; }
+.dengan-sidebar main { display: flex; flex-direction: column; }
+.kaki {
+    margin-top: auto;
+    padding-top: 24px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 13px;
+}
 
 
 
