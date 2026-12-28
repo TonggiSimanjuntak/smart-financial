@@ -12,14 +12,23 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="halaman-awal">
-    <h1>Selamat Datang di Smart Financial</h1>
+    <main class="intro">
+        <div class="intro-logo">Rp</div>
+        <h1>Selamat Datang di <span>Smart Financial</span></h1>
 
-    <?php if ($sudahTerdaftar): ?>
-        <p>Masuk dan lanjutkan mengelola keuanganmu.</p>
-        <a class="tombol" href="/login">Login</a>
-    <?php else: ?>
-        <p>Buat akunmu dan mulai mengelola keuanganmu.</p>
-        <a class="tombol" href="/register">Register</a>
-    <?php endif; ?>
+        <?php if ($sudahTerdaftar): ?>
+            <p>Masuk dan lanjutkan mengelola keuanganmu.</p>
+            <a class="tombol" href="/login">Login</a>
+        <?php else: ?>
+            <p>Buat akunmu dan mulai mengelola keuanganmu.</p>
+            <a class="tombol" href="/register">Register</a>
+        <?php endif; ?>
+
+        <ul class="intro-fitur">
+            <li>Catat transaksi</li>
+            <li>Lihat grafik</li>
+            <li>Telusuri riwayat</li>
+        </ul>
+    </main>
 </body>
 </html>

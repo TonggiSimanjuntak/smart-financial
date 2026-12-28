@@ -1,3 +1,9 @@
+<?php
+/**
+ * @var string $pesanError
+ * @var string $username
+ */
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,20 +12,27 @@
     <title>Daftar - Smart Financial</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-    <h1>Daftar Akun</h1>
+<body class="halaman-awal">
+    <main class="intro">
+        <div class="intro-logo">Rp</div>
+        <h1>Daftar Akun</h1>
+        <p>Mulai mengelola keuanganmu.</p>
 
-    <form method="POST" action="/register">
-        <?= inputCsrf() ?>
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" required>
+        <?php if ($pesanError !== ''): ?>
+            <p class="pesan-error" role="alert"><?= htmlspecialchars($pesanError, ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
+        <form class="form-auth" method="POST" action="/register">
+            <?= inputCsrf() ?>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" maxlength="50" autocomplete="username"
+                   value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>" required>
 
-        <button type="submit">Daftar</button>
-    </form>
+            <label for="password">Password (minimal 8 karakter)</label>
+            <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
 
-    <p>Sudah punya akun? <a href="/login">Masuk</a></p>
+            <button type="submit">Daftar</button>
+        </form>
+    </main>
 </body>
 </html>
