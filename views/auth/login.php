@@ -22,6 +22,7 @@
     <?php endif; ?>
 
     <form method="POST" action="/login">
+        <?= inputCsrf() ?>
         <label for="username">Username</label>
         <input type="text" id="username" name="username"
                value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>" required>

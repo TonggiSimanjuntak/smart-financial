@@ -43,7 +43,7 @@
         <?php endif; ?>
 
         <form method="POST" action="/transaksi">
-
+            <?= inputCsrf() ?>
             <div class="form-group">
                 <label for="tanggal">Tanggal</label>
                 <input

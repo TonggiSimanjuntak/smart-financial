@@ -33,6 +33,7 @@ session_start([
     'cookie_httponly' => true,
     'cookie_samesite' => 'Lax',
 ]);
+cekCsrf();
 
 // ---------------------------------------------------------
 // 4. Jalankan router
