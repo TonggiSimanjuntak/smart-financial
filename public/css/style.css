@@ -29,6 +29,108 @@ main { flex: 1; padding: 24px; }
     padding: 0;
 }
 
+/* ===== Halaman awal ===== */
+body.halaman-awal {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #1f2937, #2563eb);
+    text-align: center;
+}
+.intro {
+    flex: 0 1 460px;
+    padding: 40px 28px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+.intro-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    line-height: 64px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+.intro h1 { font-size: 26px; color: #1f2937; }
+.intro h1 span { display: block; color: #2563eb; }
+.intro p { color: #6b7280; }
+.halaman-awal .tombol {
+    display: block;
+    margin-top: 24px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+}
+.halaman-awal .tombol:hover { background: #1d4ed8; }
+.intro-fitur {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.intro-fitur li {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 13px;
+}
+
+
+/* ===== Form login dan register ===== */
+.form-auth { text-align: left; }
+.form-auth label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: bold;
+    color: #374151;
+}
+.form-auth input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+}
+.form-auth input:focus {
+    outline: 3px solid #bfdbfe;
+    border-color: #2563eb;
+}
+.form-auth button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+.form-auth button:hover { background: #1d4ed8; }
+.intro .pesan-error {
+    padding: 10px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b00020;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #f5f6fa;
