@@ -1,27 +1,22 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>History - Smart Financial</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body class="dengan-sidebar">
+<?php
+$judul = 'History';
+$kelasBody = 'halaman-riwayat';
+$skrip = ['/js/riwayat.js'];
+require __DIR__ . '/../layout/header.php';
+?>
 
-<?php require __DIR__ . '/../layout/sidebar.php'; ?>
+<header class="page-header">
+    <div>
+        <h1>History</h1>
+        <p>Jejak tambah, ubah, dan hapus transaksi.</p>
+    </div>
+</header>
 
-<main class="container">
-    <header class="page-header">
-        <div>
-            <h1>History</h1>
-            <p>Jejak tambah, ubah, dan hapus transaksi.</p>
-        </div>
-    </header>
+<section class="content-card">
+    <label for="periode">Bulan</label>
+    <input type="month" id="periode">
 
-    <section class="content-card">
-        <label for="periode">Bulan</label>
-        <input type="month" id="periode">
-
+    <div class="gulir-tabel">
         <table>
             <thead>
                 <tr>
@@ -35,14 +30,11 @@
             </thead>
             <tbody id="isi-riwayat">
                 <tr>
-                    <td colspan="6">Belum ada riwayat.</td>
+                    <td colspan="6">Memuat...</td>
                 </tr>
             </tbody>
         </table>
-    </section>
-</main>
+    </div>
+</section>
 
-<script src="/js/riwayat.js"></script>
-
-</body>
-</html>
+<?php require __DIR__ . '/../layout/footer.php'; ?>

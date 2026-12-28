@@ -197,6 +197,18 @@ body.halaman-awal {
     font-size: 13px;
 }
 
+/* ===== History ===== */
+.halaman-riwayat { background: #f4f6fa; }
+.gulir-tabel { margin-top: 16px; overflow-x: auto; }
+.gulir-tabel table { width: 100%; border-collapse: collapse; }
+.gulir-tabel th, .gulir-tabel td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+.gulir-tabel tbody tr:hover { background: #eff6ff; }
+
+
 
 
 
