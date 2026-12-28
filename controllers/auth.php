@@ -89,3 +89,19 @@ function authProsesLogin()
 
     arahkanKe('/beranda');
 }
+
+// POST /logout  🖥️ SSR
+function authLogout()
+{
+    // 1. Kosongkan data session
+    $_SESSION = [];
+
+    // 2. Hapus cookie session di browser
+    $p = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 3600, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
+
+    // 3. Hapus session di server
+    session_destroy();
+
+    arahkanKe('/login');
+}

@@ -267,3 +267,12 @@ th {
         width: 100px;
     }
 }
+
+.tombol-logout {
+    background: none;
+    border: none;
+    padding: 8px 0;
+    color: #fca5a5;
+    font: inherit;
+    cursor: pointer;
+}
