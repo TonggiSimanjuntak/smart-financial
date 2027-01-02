@@ -208,7 +208,13 @@ body.halaman-awal {
 }
 .gulir-tabel tbody tr:hover { background: #eff6ff; }
 
+/* ===== Transaksi ===== */
+.halaman-transaksi { background: #f4f6fa; }
+.table-wrapper { overflow-x: auto; }
 
+
+/* ===== Form transaksi ===== */
+.halaman-form { background: #f4f6fa; }
 
 
 
